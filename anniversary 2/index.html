@@ -1,0 +1,1135 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 4th Anniversary My Love 💕</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Kawaii Rounded & Handwriting Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Kawaii Theme & Animations */
+        :root {
+            --cream-bg: #faf5ef;
+            --pink-panel: #f5b9c6;
+            --pink-dark: #e68fa3;
+            --red-kawaii: #b8292f;
+            --btn-orange: #d9532f;
+            --btn-shadow: #942b12;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            background-color: var(--cream-bg);
+            color: #4a3531;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Screen Container Transitions */
+        .screen {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeInScale 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Floating Hearts & Stars */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(6deg); }
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes bounceBear {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        .animate-heart {
+            animation: pulseHeart 1.8s ease-in-out infinite;
+        }
+
+        .animate-bear {
+            animation: bounceBear 2.4s ease-in-out infinite;
+        }
+
+        .animate-wiggle {
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        /* Kawaii 3D Glossy Pill Button (Matches Video) */
+        .kawaii-pill-btn {
+            background: linear-gradient(180deg, #ea6a47 0%, #c93b1e 100%);
+            color: #fff8eb;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 3px solid #7c2410;
+            border-radius: 9999px;
+            box-shadow: 0 6px 0 #7c2410, 0 10px 18px rgba(124, 36, 16, 0.25), inset 0 3px 4px rgba(255, 255, 255, 0.45);
+            transition: all 0.12s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .kawaii-pill-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .kawaii-pill-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #7c2410, 0 4px 8px rgba(124, 36, 16, 0.2);
+        }
+
+        /* Keypad Circular Buttons */
+        .keypad-btn {
+            background: #f3a6b6;
+            color: #5e2c36;
+            border: 2.5px solid #d47b8e;
+            box-shadow: 0 4px 0 #c96b80, inset 0 2px 3px rgba(255,255,255,0.5);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+
+        .keypad-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #c96b80;
+            background: #eb8fa3;
+        }
+
+        /* Passcode Digit Boxes */
+        .pass-box {
+            background: #f5b3c1;
+            border: 2.5px solid #d47b8e;
+            box-shadow: inset 0 2px 5px rgba(163, 73, 93, 0.2);
+            color: #6b2635;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Circular "CLICK ME" Button on Right */
+        .click-me-circle {
+            background: radial-gradient(circle at 30% 30%, #f5ebd6, #dfc8a2);
+            border: 2.5px solid #b5986b;
+            box-shadow: 0 4px 10px rgba(133, 106, 66, 0.25), inset 0 2px 4px rgba(255,255,255,0.7);
+            color: #6e522c;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .click-me-circle:hover {
+            transform: scale(1.08);
+        }
+
+        .click-me-circle:active {
+            transform: scale(0.95);
+        }
+
+        /* Lined Notebook Paper Effect for Screen 6 */
+        .notebook-paper {
+            background-color: #fffdf9;
+            background-image: 
+                linear-gradient(90deg, transparent 38px, #f29ca3 38px, #f29ca3 40px, transparent 40px),
+                repeating-linear-gradient(transparent, transparent 27px, #d7e3fc 28px);
+            background-size: 100% 100%, 100% 28px;
+            box-shadow: 0 15px 35px rgba(92, 53, 59, 0.18), 0 3px 10px rgba(0,0,0,0.06);
+            border: 2px solid #ebd9c8;
+            position: relative;
+        }
+
+        .letter-font {
+            font-family: 'Patrick Hand', cursive;
+            line-height: 28px;
+            color: #3b2d2a;
+        }
+
+        /* Kawaii Red Title Text */
+        .kawaii-red-title {
+            color: #b8292f;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(184, 41, 47, 0.15);
+        }
+
+        /* Heart Clip-Path for Screen 8 Collage */
+        .heart-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            clip-path: url(#heartClip);
+            -webkit-clip-path: url(#heartClip);
+            background: linear-gradient(135deg, #ffd1dc 0%, #ff9eb5 100%);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .heart-frame:hover {
+            transform: scale(1.04);
+        }
+
+        /* Custom Scrollbar for Letter on Small Screens */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e6a1b0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden SVG ClipPath for Perfect Heart Photo Frames -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0.88 C0.5,0.88 0.06,0.61 0.06,0.31 C0.06,0.16 0.18,0.06 0.31,0.06 C0.40,0.06 0.47,0.11 0.5,0.18 C0.53,0.11 0.60,0.06 0.69,0.06 C0.82,0.06 0.94,0.16 0.94,0.31 C0.94,0.61 0.5,0.88 0.5,0.88 Z" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <!-- Floating Top Controls: Music Toggle & Restart -->
+    <div class="fixed top-3 left-3 z-50 flex items-center gap-2">
+        <button id="musicBtn" onclick="toggleMusic()" title="Toggle Romantic Music" class="bg-white/80 backdrop-blur-sm border-2 border-pink-300 text-pink-600 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold shadow-sm hover:bg-pink-50 transition flex items-center gap-1.5">
+            <span id="musicIcon">🎵</span>
+            <span id="musicText">Music: Off</span>
+        </button>
+        <button id="restartTopBtn" onclick="goToScreen(1)" title="Lock Screen" class="hidden bg-white/80 backdrop-blur-sm border-2 border-pink-300 text-pink-600 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold shadow-sm hover:bg-pink-50 transition">
+            🔒 Lock
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         SCREEN 1: PASSCODE LOCK SCREEN (Matches 0:00 - 0:08 of video)
+    ====================================================================== -->
+    <section id="screen-1" class="screen active flex-col md:flex-row">
+        <!-- Left Cream Panel with Heart Oval & Hugging Bears -->
+        <div class="w-full md:w-1/2 min-h-[46vh] md:min-h-screen bg-[#faf5ef] relative flex items-center justify-center p-6 overflow-hidden">
+            <!-- Decorative Scattered Pink Stars -->
+            <span class="absolute top-8 left-10 text-pink-400 text-2xl animate-float">★</span>
+            <span class="absolute top-14 right-12 text-rose-400 text-xl animate-float" style="animation-delay: 0.5s;">★</span>
+            <span class="absolute bottom-10 left-14 text-rose-400 text-2xl animate-float" style="animation-delay: 1s;">★</span>
+            <span class="absolute bottom-12 right-10 text-pink-400 text-xl animate-float" style="animation-delay: 1.5s;">★</span>
+            <span class="absolute top-1/2 left-6 text-pink-300 text-lg animate-heart">♥</span>
+            <span class="absolute top-1/3 right-6 text-pink-300 text-lg animate-heart">♥</span>
+
+            <!-- Oval Heart Wreath Container -->
+            <div class="relative w-64 h-76 sm:w-80 sm:h-96 flex items-center justify-center">
+                <!-- SVG Heart Border & Cute Hugging Bears -->
+                <svg viewBox="0 0 320 380" class="w-full h-full drop-shadow-sm">
+                    <!-- Soft radial glow -->
+                    <ellipse cx="160" cy="190" rx="135" ry="165" fill="#fff0f3" stroke="#e5738a" stroke-width="3" stroke-dasharray="8 6"/>
+                    <ellipse cx="160" cy="190" rx="125" ry="155" fill="none" stroke="#f4a4b4" stroke-width="2"/>
+                    
+                    <!-- Small decorative hearts around the oval -->
+                    <g fill="#d94e67">
+                        <text x="152" y="22" font-size="16">♥</text>
+                        <text x="152" y="368" font-size="16">♥</text>
+                        <text x="18" y="195" font-size="16">♥</text>
+                        <text x="288" y="195" font-size="16">♥</text>
+                        <text x="58" y="65" font-size="14">♥</text>
+                        <text x="248" y="65" font-size="14">♥</text>
+                        <text x="58" y="325" font-size="14">♥</text>
+                        <text x="248" y="325" font-size="14">♥</text>
+                    </g>
+
+                    <!-- Floating little heart above bears -->
+                    <path d="M160 112 C160 105, 148 105, 148 113 C148 120, 160 127, 160 127 C160 127, 172 120, 172 113 C172 105, 160 105, 160 112 Z" fill="#ff7597" class="animate-heart"/>
+
+                    <!-- Cute Hugging Bears (Milk & Mocha style) -->
+                    <g class="animate-bear">
+                        <!-- Shadow -->
+                        <ellipse cx="160" cy="272" rx="72" ry="12" fill="#e8dcd5"/>
+
+                        <!-- White Bear (Left - Milk) -->
+                        <g>
+                            <!-- Ears -->
+                            <circle cx="96" cy="145" r="14" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                            <circle cx="144" cy="142" r="14" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                            <!-- Body -->
+                            <path d="M92 205 C85 235, 92 268, 115 268 L148 268 C158 268, 160 235, 152 205 Z" fill="#ffffff" stroke="#5a433c" stroke-width="3.5" stroke-linejoin="round"/>
+                            <!-- Legs -->
+                            <rect x="102" y="258" width="16" height="14" rx="7" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                            <rect x="130" y="258" width="16" height="14" rx="7" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                            <!-- Head -->
+                            <ellipse cx="122" cy="175" rx="38" ry="33" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                            <!-- Face Details -->
+                            <circle cx="134" cy="172" r="3" fill="#5a433c"/>
+                            <circle cx="150" cy="171" r="3" fill="#5a433c"/>
+                            <ellipse cx="143" cy="177" rx="3.5" ry="2.5" fill="#5a433c"/>
+                            <path d="M139 182 Q143 186 147 182" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Blush -->
+                            <ellipse cx="126" cy="180" rx="5" ry="3" fill="#ffb3c6"/>
+                            <!-- Hugging Arm -->
+                            <path d="M135 215 Q168 212 175 224 Q178 233 164 234 L138 228" fill="#ffffff" stroke="#5a433c" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Brown Bear (Right - Mocha) -->
+                        <g>
+                            <!-- Ears -->
+                            <circle cx="176" cy="144" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                            <circle cx="224" cy="148" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                            <!-- Body -->
+                            <path d="M168 205 C160 235, 165 268, 185 268 L212 268 C230 268, 232 235, 224 205 Z" fill="#b88456" stroke="#5a433c" stroke-width="3.5" stroke-linejoin="round"/>
+                            <!-- Legs -->
+                            <rect x="176" y="258" width="16" height="14" rx="7" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                            <rect x="202" y="258" width="16" height="14" rx="7" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                            <!-- Head -->
+                            <ellipse cx="198" cy="176" rx="37" ry="33" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                            <!-- Snout -->
+                            <ellipse cx="182" cy="180" rx="11" ry="8" fill="#f5e6d3"/>
+                            <!-- Face Details -->
+                            <circle cx="173" cy="172" r="3" fill="#5a433c"/>
+                            <circle cx="190" cy="173" r="3" fill="#5a433c"/>
+                            <ellipse cx="181" cy="177" rx="3.5" ry="2.5" fill="#5a433c"/>
+                            <path d="M177 182 Q181 186 185 182" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Blush -->
+                            <ellipse cx="196" cy="181" rx="5" ry="3" fill="#ff9ebb"/>
+                            <!-- Hugging Arm -->
+                            <path d="M186 218 Q154 218 148 228 Q146 237 160 237 L184 232" fill="#b88456" stroke="#5a433c" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                </svg>
+                <div class="absolute -bottom-2 bg-pink-100 border border-pink-300 text-pink-700 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                    4 Years of Us 💕
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Pastel Pink Keypad Panel -->
+        <div class="w-full md:w-1/2 min-h-[54vh] md:min-h-screen bg-[#f4b8c5] flex flex-col items-center justify-center p-6 relative">
+            <h2 class="text-white text-2xl sm:text-3xl font-bold tracking-wide drop-shadow-sm mb-4">
+                Enter a passcode
+            </h2>
+
+            <!-- 4 Passcode Asterisk Boxes -->
+            <div class="flex gap-3 sm:gap-4 mb-6" id="passcode-boxes">
+                <div class="pass-box w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-bold" id="box-0"></div>
+                <div class="pass-box w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-bold" id="box-1"></div>
+                <div class="pass-box w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-bold" id="box-2"></div>
+                <div class="pass-box w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-bold" id="box-3"></div>
+            </div>
+
+            <!-- 3x4 Circular Keypad -->
+            <div class="grid grid-cols-3 gap-3.5 sm:gap-4 max-w-[270px] sm:max-w-[300px]">
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('1')">1</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('2')">2</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('3')">3</button>
+                
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('4')">4</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('5')">5</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('6')">6</button>
+                
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('7')">7</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('8')">8</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('9')">9</button>
+                
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-xl" onclick="clearPasscode()" title="Clear">⌫</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-2xl" onclick="pressDigit('0')">0</button>
+                <button class="keypad-btn w-16 h-16 sm:w-18 sm:h-18 rounded-full text-xl" onclick="checkPasscode()" title="Submit">#</button>
+            </div>
+
+            <!-- Subtle Hint -->
+            <p class="text-white/85 text-xs mt-4 font-semibold">Hint: Our special date (1412) 💖</p>
+
+            <!-- UNLOCK Button (Appears at bottom-right just like in the video) -->
+            <button id="unlockBtn" onclick="checkPasscode()" class="hidden kawaii-pill-btn px-5 py-2 text-sm sm:text-base mt-4 md:mt-0 md:absolute md:bottom-6 md:right-6 animate-bounce">
+                UNLOCK 🔓
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: WRONG PASSCODE SCREEN (Matches 0:02 of video)
+    ====================================================================== -->
+    <section id="screen-2" class="screen flex-col items-center justify-center bg-[#faf5ef] p-6 text-center">
+        <div class="max-w-md w-full flex flex-col items-center">
+            <!-- Arched/Curved Red Title -->
+            <svg viewBox="0 0 400 80" class="w-72 sm:w-96 mb-1 overflow-visible">
+                <path id="curveWrong" d="M 30,70 Q 200,10 370,70" fill="transparent" />
+                <text width="400" class="kawaii-red-title font-bold text-3xl sm:text-4xl" fill="#b8292f">
+                    <textPath href="#curveWrong" startOffset="50%" text-anchor="middle">
+                        WRONG PASSCODE!
+                    </textPath>
+                </text>
+            </svg>
+
+            <!-- Cute Sulking / Sad Bear Stacking Illustration -->
+            <div class="w-60 h-56 sm:w-72 sm:h-64 my-2 animate-wiggle">
+                <svg viewBox="0 0 300 260" class="w-full h-full">
+                    <!-- Floating little hearts -->
+                    <text x="55" y="150" font-size="22" fill="#f2849e" class="animate-heart">♥</text>
+                    <text x="235" y="80" font-size="20" fill="#f2849e" class="animate-heart">♥</text>
+
+                    <!-- Bottom Grumpy Brown Bear Lying Down -->
+                    <ellipse cx="150" cy="215" rx="95" ry="14" fill="#e6dcd3"/>
+                    <rect x="85" y="155" width="130" height="58" rx="28" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <circle cx="102" cy="152" r="13" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <circle cx="195" cy="152" r="13" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <!-- Grumpy Face -->
+                    <ellipse cx="145" cy="190" rx="16" ry="11" fill="#f5e6d3"/>
+                    <path d="M122 175 L133 180" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M168 175 L157 180" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="128" cy="183" r="3" fill="#5a433c"/>
+                    <circle cx="162" cy="183" r="3" fill="#5a433c"/>
+                    <ellipse cx="145" cy="188" rx="4" ry="2.5" fill="#5a433c"/>
+                    <path d="M139 196 Q145 191 151 196" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Top White Bear Poking/Sitting on Back -->
+                    <g class="animate-bear">
+                        <circle cx="122" cy="76" r="13" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                        <circle cx="182" cy="76" r="13" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                        <path d="M112 125 C110 155, 190 155, 188 125 Z" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                        <ellipse cx="152" cy="105" rx="40" ry="34" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                        <!-- Sad Eyes -->
+                        <circle cx="138" cy="104" r="3.5" fill="#5a433c"/>
+                        <circle cx="166" cy="104" r="3.5" fill="#5a433c"/>
+                        <ellipse cx="152" cy="110" rx="4" ry="2.5" fill="#5a433c"/>
+                        <path d="M146 118 Q152 113 158 118" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Paws -->
+                        <ellipse cx="126" cy="145" rx="11" ry="8" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                        <ellipse cx="178" cy="145" rx="11" ry="8" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <button onclick="resetAndBack()" class="kawaii-pill-btn px-8 py-3 text-xl sm:text-2xl mt-2">
+                TRY AGAIN
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: SURPRISE QUESTION (Matches 0:09 - 0:10 & 0:14 of video)
+    ====================================================================== -->
+    <section id="screen-3" class="screen flex-col items-center justify-center bg-[#faf5ef] p-6 text-center">
+        <div class="max-w-xl w-full flex flex-col items-center">
+            <!-- Typewriter Heading -->
+            <h1 id="typewriter-3" class="kawaii-red-title text-2xl sm:text-4xl font-bold min-h-[76px] sm:min-h-[90px] leading-snug mb-2">
+            </h1>
+
+            <!-- Cute Bear Popping Out of Gift Box Illustration -->
+            <div class="w-64 h-60 sm:w-80 sm:h-68 my-2 animate-bear">
+                <svg viewBox="0 0 340 270" class="w-full h-full">
+                    <!-- Shadow -->
+                    <ellipse cx="170" cy="242" rx="115" ry="14" fill="#e6dcd3"/>
+
+                    <!-- Gift Box Lid (Tilted open on left) -->
+                    <g transform="rotate(-28 85 175)">
+                        <rect x="30" y="155" width="95" height="22" rx="4" fill="#76b5a0" stroke="#5a433c" stroke-width="3.5"/>
+                        <rect x="68" y="155" width="18" height="22" fill="#f4978e" stroke="#5a433c" stroke-width="2.5"/>
+                    </g>
+
+                    <!-- White Bear Inside Gift Box -->
+                    <circle cx="108" cy="72" r="13" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <circle cx="164" cy="72" r="13" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <ellipse cx="136" cy="104" rx="38" ry="34" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <!-- Ribbon bow on top -->
+                    <path d="M136 68 C122 54, 114 72, 136 73 C158 72, 150 54, 136 68 Z" fill="#f4978e" stroke="#5a433c" stroke-width="2.5"/>
+                    <!-- Happy Face -->
+                    <circle cx="123" cy="102" r="3" fill="#5a433c"/>
+                    <circle cx="149" cy="102" r="3" fill="#5a433c"/>
+                    <ellipse cx="136" cy="108" rx="3.5" ry="2.5" fill="#5a433c"/>
+                    <path d="M131 113 Q136 118 141 113" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="116" cy="110" rx="5" ry="3" fill="#ffb3c6"/>
+                    <ellipse cx="156" cy="110" rx="5" ry="3" fill="#ffb3c6"/>
+
+                    <!-- Gift Box Base -->
+                    <rect x="82" y="138" width="108" height="96" rx="6" fill="#84c7b0" stroke="#5a433c" stroke-width="3.5"/>
+                    <!-- Vertical Ribbon -->
+                    <rect x="126" y="138" width="20" height="96" fill="#f4978e" stroke="#5a433c" stroke-width="3"/>
+                    <!-- Paws gripping box edge -->
+                    <ellipse cx="104" cy="138" rx="11" ry="8" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <ellipse cx="168" cy="138" rx="11" ry="8" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+
+                    <!-- Brown Bear Watching Excitedly on Right with Party Hat -->
+                    <g>
+                        <!-- Party Hat -->
+                        <polygon points="248,66 234,98 262,98" fill="#74c0fc" stroke="#5a433c" stroke-width="3"/>
+                        <circle cx="248" cy="63" r="5" fill="#ff8787" stroke="#5a433c" stroke-width="2"/>
+                        <!-- Ears -->
+                        <circle cx="222" cy="108" r="12" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                        <circle cx="272" cy="108" r="12" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                        <!-- Body -->
+                        <path d="M218 165 C212 195, 216 232, 236 232 L262 232 C278 232, 280 195, 272 165 Z" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                        <!-- Tail -->
+                        <circle cx="278" cy="215" r="9" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                        <!-- Head -->
+                        <ellipse cx="246" cy="135" rx="34" ry="30" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                        <!-- Snout -->
+                        <ellipse cx="232" cy="140" rx="10" ry="7" fill="#f5e6d3"/>
+                        <circle cx="224" cy="132" r="3" fill="#5a433c"/>
+                        <circle cx="240" cy="132" r="3" fill="#5a433c"/>
+                        <ellipse cx="232" cy="137" rx="3" ry="2" fill="#5a433c"/>
+                        <path d="M229 142 Q232 146 235 142" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- YES / NO Buttons -->
+            <div class="flex items-center justify-center gap-6 sm:gap-8 mt-4">
+                <button onclick="goToScreen(5)" class="kawaii-pill-btn px-9 py-3 text-xl sm:text-2xl">
+                    YES
+                </button>
+                <button onclick="goToScreen(4)" class="kawaii-pill-btn px-9 py-3 text-xl sm:text-2xl">
+                    NO
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 4: WHY DID U CLICK NO?! (Matches 0:11 - 0:13 of video)
+    ====================================================================== -->
+    <section id="screen-4" class="screen flex-col items-center justify-center bg-[#faf5ef] p-6 text-center">
+        <div class="max-w-md w-full flex flex-col items-center">
+            <!-- Arched Typewriter Title -->
+            <h1 id="typewriter-4" class="kawaii-red-title text-3xl sm:text-4xl font-bold min-h-[54px] mb-2">
+            </h1>
+
+            <!-- Cute Bear Pinching Cheek Illustration -->
+            <div class="w-64 h-56 sm:w-72 sm:h-64 my-2 animate-wiggle">
+                <svg viewBox="0 0 300 250" class="w-full h-full">
+                    <!-- White Bear on Left Pinching -->
+                    <circle cx="72" cy="82" r="15" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <path d="M40 165 C40 110, 125 110, 125 165 L125 220 L40 220 Z" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <ellipse cx="88" cy="120" rx="45" ry="42" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                    <!-- Annoyed Cute Brow -->
+                    <path d="M105 106 L118 112" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="112" cy="116" r="3.5" fill="#5a433c"/>
+
+                    <!-- Brown Bear on Right Being Pinched -->
+                    <circle cx="162" cy="76" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <circle cx="228" cy="76" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <path d="M150 175 C150 135, 240 135, 240 175 L240 220 L150 220 Z" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <ellipse cx="195" cy="122" rx="44" ry="40" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <!-- Stretched Cheek -->
+                    <path d="M153 122 Q132 128 154 138" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                    <!-- Sweat Drop -->
+                    <path d="M226 98 C226 98, 220 108, 226 112 C232 108, 226 98, 226 98 Z" fill="#74c0fc" stroke="#5a433c" stroke-width="2"/>
+                    <!-- Nervous Face -->
+                    <circle cx="178" cy="118" r="3.5" fill="#5a433c"/>
+                    <circle cx="212" cy="118" r="3.5" fill="#5a433c"/>
+                    <ellipse cx="195" cy="125" rx="4" ry="3" fill="#5a433c"/>
+                    <path d="M188 134 Q195 130 202 134" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- White Bear Pinching Arm -->
+                    <path d="M98 148 Q128 138 144 130 Q150 124 142 120 Q125 125 95 135" fill="#ffffff" stroke="#5a433c" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <button onclick="goToScreen(3)" class="kawaii-pill-btn px-8 py-3 text-xl sm:text-2xl mt-2">
+                TRY AGAIN
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 5: HAPPY ANNIVERSARY MY LOVE (Matches 0:16 - 0:19 of video)
+    ====================================================================== -->
+    <section id="screen-5" class="screen flex-col items-center justify-center bg-[#faf5ef] p-4 sm:p-6 text-center relative overflow-hidden">
+        <!-- 4 Years Milestone Pill Badge -->
+        <div class="bg-pink-100 border-2 border-pink-300 text-pink-700 px-4 py-1 rounded-full text-xs sm:text-sm font-bold shadow-sm mb-1 animate-bounce">
+            ✨ Celebrating 4 Magical Years Together ✨
+        </div>
+
+        <!-- Arched Curved Red Heading -->
+        <svg viewBox="0 0 540 110" class="w-full max-w-lg sm:max-w-xl overflow-visible -mb-2">
+            <path id="curveAnniv" d="M 25,105 Q 270,10 515,105" fill="transparent" />
+            <text width="540" class="kawaii-red-title font-bold text-3xl sm:text-4xl tracking-wide" fill="#b8292f">
+                <textPath href="#curveAnniv" startOffset="50%" text-anchor="middle">
+                    HAPPY ANNIVERSARY MY LOVE
+                </textPath>
+            </text>
+        </svg>
+
+        <!-- Center Kissing/Cuddling Bears with Soft Pink Aura -->
+        <div class="relative w-64 h-56 sm:w-80 sm:h-68 flex items-center justify-center my-1">
+            <div class="absolute inset-2 rounded-full bg-rose-200/50 blur-xl"></div>
+            <svg viewBox="0 0 320 260" class="w-full h-full relative z-10 animate-bear">
+                <!-- Floating Sparkles & Hearts -->
+                <text x="48" y="95" font-size="22" fill="#f783ac" class="animate-heart">♥</text>
+                <text x="255" y="90" font-size="22" fill="#f783ac" class="animate-heart">♥</text>
+                <text x="152" y="42" font-size="24" fill="#ff6b6b" class="animate-heart">♥</text>
+                <text x="65" y="175" font-size="18" fill="#ffd43b">✦</text>
+                <text x="245" y="170" font-size="18" fill="#ffd43b">✦</text>
+
+                <!-- White Bear (Left) -->
+                <circle cx="96" cy="96" r="14" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <circle cx="144" cy="92" r="14" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <path d="M84 165 C76 198, 86 232, 112 232 L152 232 L152 162 Z" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <ellipse cx="122" cy="130" rx="40" ry="36" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <!-- Happy Closed Eyes & Kissy Mouth -->
+                <path d="M126 124 Q133 118 140 124" fill="none" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="116" cy="135" rx="6" ry="3.5" fill="#ffb3c6"/>
+                <path d="M153 132 Q159 135 153 138 Q159 141 153 144" fill="none" stroke="#5a433c" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Brown Bear (Right) -->
+                <circle cx="176" cy="92" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <circle cx="224" cy="96" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <path d="M168 162 L168 232 L208 232 C234 232, 244 198, 236 165 Z" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <ellipse cx="198" cy="130" rx="40" ry="36" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <!-- Happy Closed Eyes & Blush -->
+                <path d="M180 124 Q187 118 194 124" fill="none" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="204" cy="135" rx="6" ry="3.5" fill="#ff9ebb"/>
+            </svg>
+        </div>
+
+        <!-- Large Red Bottom Text -->
+        <h2 id="typewriter-5" class="kawaii-red-title text-4xl sm:text-6xl font-extrabold tracking-wider mt-1">
+        </h2>
+
+        <!-- Bottom Left & Right Mini Cute Bear Doodles (Matches Video 0:18) -->
+        <div class="hidden sm:flex items-center gap-2 absolute bottom-4 left-6 opacity-90">
+            <span class="text-4xl">🧸</span>
+            <span class="bg-pink-100 text-pink-700 text-xs font-bold px-2.5 py-1 rounded-full border border-pink-300">4 Years & Forever!</span>
+        </div>
+
+        <!-- Circular CLICK ME Button on Right -->
+        <button onclick="goToScreen(6)" class="click-me-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-xs sm:text-sm leading-tight mt-4 sm:mt-0 sm:fixed sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-30">
+            <span>CLICK</span>
+            <span>ME</span>
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 6: MY WISH FOR U - NOTEBOOK LETTER (Matches 0:20 - 0:22 of video)
+    ====================================================================== -->
+    <section id="screen-6" class="screen flex-col items-center justify-center bg-[#faf5ef] p-4 sm:p-6 relative overflow-hidden">
+        <!-- Faded Background Watermark matching Screen 5 -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center opacity-15 pointer-events-none select-none">
+            <p class="kawaii-red-title text-5xl sm:text-7xl font-bold text-center">HAPPY ANNIVERSARY MY LOVE</p>
+            <p class="kawaii-red-title text-6xl sm:text-8xl font-extrabold mt-24">I LOVE YOU</p>
+        </div>
+
+        <!-- Lined Notebook Paper Card -->
+        <div class="notebook-paper w-full max-w-2xl rounded-2xl p-5 sm:p-8 pl-12 sm:pl-14 relative z-10 my-6">
+            <!-- Notebook Binder Holes on Left -->
+            <div class="absolute left-3 top-8 bottom-8 flex flex-col justify-between pointer-events-none">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#e6dcd3] shadow-inner"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#e6dcd3] shadow-inner"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#e6dcd3] shadow-inner"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#e6dcd3] shadow-inner"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#e6dcd3] shadow-inner"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#e6dcd3] shadow-inner"></span>
+            </div>
+
+            <!-- Top Right Cute Bear Sticker -->
+            <div class="absolute -top-5 -right-3 sm:-right-5 bg-white border-2 border-pink-300 rounded-full p-2 shadow-md animate-wiggle">
+                <span class="text-2xl sm:text-3xl">🐻‍❄️💕🐻</span>
+            </div>
+
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b-2 border-pink-200 pb-2 mb-3">
+                <h2 class="kawaii-red-title text-2xl sm:text-3xl font-extrabold tracking-wide">
+                    MY WISH FOR U
+                </h2>
+                <button onclick="toggleEditLetter()" id="editLetterBtn" class="text-xs bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold px-2.5 py-1 rounded-full border border-pink-300 transition">
+                    ✏️ Edit
+                </button>
+            </div>
+
+            <!-- Exact Letter Content from the Video (Adapted for 4th Anniversary) -->
+            <div id="letterContent" contenteditable="false" class="letter-font text-lg sm:text-[21px] max-h-[58vh] overflow-y-auto pr-2 focus:outline-none focus:bg-yellow-50/60 rounded">
+                <p>Happiest 4th Anniversary baby 💕</p>
+                <p>I wish may god bless you with all the happiness and success in your life</p>
+                <p>May you always be the happiest person and everyone around u be the happiest</p>
+                <p>Hope this year brings you more joy and you get what you have been praying for</p>
+                <p>You are the most beautiful part of my life</p>
+                <p>You are my comfort person 🥰</p>
+                <p>You make me the happiest and sometimes crazy too 😁</p>
+                <p>Thank you for staying in my life understanding me and always listening to me</p>
+                <p>Thank you for always being for me too, for all the efforts love and care we have shared</p>
+                <p>Thank uh for adding happy moments in my life 😊🥰</p>
+                <p>Once again happiest 4th anniversary my love 💋</p>
+                <p>May we celebrate all our anniversaries in life together</p>
+                <p class="font-bold text-rose-700 mt-1">Forever Yours Avinash❤️Arushi</p>
+            </div>
+
+            <!-- Bottom Right Cute Hugging Sticker -->
+            <div class="flex justify-end mt-2">
+                <span class="text-xs sm:text-sm font-bold text-pink-500 bg-pink-50 px-3 py-0.5 rounded-full border border-pink-200">
+                    4 Years of Love • 14.12 💌
+                </span>
+            </div>
+        </div>
+
+        <!-- Circular CLICK ME Button on Right -->
+        <button onclick="goToScreen(7)" class="click-me-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-xs sm:text-sm leading-tight mt-2 sm:mt-0 sm:fixed sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-30">
+            <span>CLICK</span>
+            <span>ME</span>
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 7: VIRTUAL HUG FOR YA! I MISS YOU (Matches 0:23 - 0:26 of video)
+    ====================================================================== -->
+    <section id="screen-7" class="screen flex-col items-center justify-center bg-[#faf5ef] p-6 text-center relative">
+        <!-- Arched Top Title -->
+        <svg viewBox="0 0 460 95" class="w-full max-w-md sm:max-w-lg overflow-visible -mb-2">
+            <path id="curveHug" d="M 30,85 Q 230,10 430,85" fill="transparent" />
+            <text width="460" class="kawaii-red-title font-bold text-3xl sm:text-4xl" fill="#b8292f">
+                <textPath href="#curveHug" startOffset="50%" text-anchor="middle">
+                    Virtual hug for ya!
+                </textPath>
+            </text>
+        </svg>
+
+        <!-- Cute Tight Squeezing Hug Bears SVG -->
+        <div class="w-64 h-60 sm:w-80 sm:h-68 my-1 animate-bear">
+            <svg viewBox="0 0 320 270" class="w-full h-full">
+                <!-- Floating Hearts -->
+                <path d="M125 65 C125 55, 110 55, 110 66 C110 75, 125 85, 125 85 C125 85, 140 75, 140 66 C140 55, 125 55, 125 65 Z" fill="#f783ac" class="animate-heart"/>
+                <path d="M175 48 C175 38, 160 38, 160 49 C160 58, 175 68, 175 68 C175 68, 190 58, 190 49 C190 38, 175 38, 175 48 Z" fill="#ff6b6b" class="animate-heart" style="animation-delay:0.4s;"/>
+                <path d="M225 78 C225 70, 213 70, 213 79 C213 86, 225 94, 225 94 C225 94, 237 86, 237 79 C237 70, 225 70, 225 78 Z" fill="#f783ac" class="animate-heart" style="animation-delay:0.8s;"/>
+
+                <!-- Shadow -->
+                <ellipse cx="160" cy="245" rx="78" ry="12" fill="#e6dcd3"/>
+
+                <!-- Brown Bear (Left) -->
+                <circle cx="102" cy="105" r="14" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <path d="M98 165 C92 200, 96 238, 118 238 L155 238 L155 165 Z" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <ellipse cx="128" cy="135" rx="38" ry="35" fill="#b88456" stroke="#5a433c" stroke-width="3.5"/>
+                <!-- Happy Face -->
+                <path d="M114 130 Q120 124 126 130" fill="none" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="110" cy="140" rx="5" ry="3" fill="#ff9ebb"/>
+
+                <!-- White Bear (Right) -->
+                <circle cx="218" cy="112" r="14" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <path d="M162 165 L162 238 L200 238 C222 238, 225 200, 218 165 Z" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <ellipse cx="190" cy="142" rx="38" ry="34" fill="#ffffff" stroke="#5a433c" stroke-width="3.5"/>
+                <!-- Happy Face -->
+                <path d="M192 138 Q198 132 204 138" fill="none" stroke="#5a433c" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="208" cy="147" rx="5" ry="3" fill="#ffb3c6"/>
+
+                <!-- Wrapped Hugging Arms -->
+                <path d="M108 178 Q155 175 178 188 Q182 198 165 200 L112 195" fill="#b88456" stroke="#5a433c" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M210 185 Q162 185 142 196 Q138 206 155 207 L206 202" fill="#ffffff" stroke="#5a433c" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Bottom Red Text -->
+        <h2 id="typewriter-7" class="kawaii-red-title text-4xl sm:text-5xl font-extrabold tracking-wider mt-1">
+        </h2>
+
+        <!-- Circular CLICK ME Button on Right -->
+        <button onclick="goToScreen(8)" class="click-me-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-xs sm:text-sm leading-tight mt-4 sm:mt-0 sm:fixed sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-30">
+            <span>CLICK</span>
+            <span>ME</span>
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 8: WILL YOU BE MINE? HEART PHOTO COLLAGE (Matches 0:27 - 0:31)
+    ====================================================================== -->
+    <section id="screen-8" class="screen flex-col items-center justify-center bg-[#faf5ef] p-4 sm:p-6 text-center relative overflow-hidden">
+        <!-- Top Arched Title with Wavy Red Decorative Lines -->
+        <div class="w-full max-w-3xl flex items-center justify-center gap-2 sm:gap-4 mb-2">
+            <!-- Left Wavy Line SVG -->
+            <svg viewBox="0 0 140 50" class="w-20 sm:w-36 h-10 stroke-[#b8292f] fill-none" stroke-width="3" stroke-linecap="round">
+                <path d="M5,35 Q35,5 65,30 T135,20" />
+            </svg>
+
+            <h1 id="typewriter-8" class="kawaii-red-title text-3xl sm:text-5xl font-extrabold whitespace-nowrap">
+            </h1>
+
+            <!-- Right Wavy Line SVG -->
+            <svg viewBox="0 0 140 50" class="w-20 sm:w-36 h-10 stroke-[#b8292f] fill-none" stroke-width="3" stroke-linecap="round">
+                <path d="M5,20 Q35,45 75,20 T135,35" />
+            </svg>
+        </div>
+
+        <!-- 3-Heart Romantic Collage Container -->
+        <div class="relative w-full max-w-xl h-72 sm:h-96 flex items-center justify-center my-2">
+            <!-- Soft Teal/Pink Circle Glow Behind Main Heart -->
+            <div class="w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-teal-200/70 via-pink-200/60 to-rose-200/70 absolute top-2"></div>
+
+            <!-- Left Smaller Heart Frame -->
+            <div class="w-32 h-32 sm:w-44 sm:h-44 absolute left-2 sm:left-6 bottom-6 sm:bottom-8 z-20 drop-shadow-md transform -rotate-12">
+                <div class="heart-frame flex items-center justify-center group" onclick="triggerPhotoUpload(1)">
+                    <img id="photo-1" src="photo2.jpg" alt="Couple Memory 1" class="w-full h-full object-cover" />
+                    <div id="placeholder-1" class="hidden flex-col items-center justify-center text-rose-800 p-2">
+                        <span class="text-2xl sm:text-3xl">💑</span>
+                        <span class="text-[10px] sm:text-xs font-bold bg-white/80 px-2 py-0.5 rounded-full mt-1">Tap to add photo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Large Main Heart Frame -->
+            <div class="w-56 h-56 sm:w-72 sm:h-72 relative z-30 drop-shadow-xl">
+                <div class="heart-frame flex items-center justify-center group" onclick="triggerPhotoUpload(0)">
+                    <img id="photo-0" src="photo1.jpg" alt="Main Couple Photo" class="w-full h-full object-cover" />
+                    <div id="placeholder-0" class="hidden flex-col items-center justify-center text-rose-900 p-4">
+                        <span class="text-4xl sm:text-5xl mb-1">❤️📸</span>
+                        <span class="text-xs sm:text-sm font-extrabold bg-white/90 px-3 py-1 rounded-full shadow-sm">
+                            Add Your Fav Photo
+                        </span>
+                        <span class="text-[10px] text-rose-700 font-semibold mt-1">4 Years Together</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Smaller Heart Frame -->
+            <div class="w-32 h-32 sm:w-44 sm:h-44 absolute right-2 sm:right-6 bottom-6 sm:bottom-8 z-20 drop-shadow-md transform rotate-12">
+                <div class="heart-frame flex items-center justify-center group" onclick="triggerPhotoUpload(2)">
+                    <img id="photo-2" src="photo3.jpg" alt="Couple Memory 2" class="w-full h-full object-cover" />
+                    <div id="placeholder-2" class="hidden flex-col items-center justify-center text-rose-800 p-2">
+                        <span class="text-2xl sm:text-3xl">🥰</span>
+                        <span class="text-[10px] sm:text-xs font-bold bg-white/80 px-2 py-0.5 rounded-full mt-1">Tap to add photo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden File Input for Uploading Photos -->
+            <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+        </div>
+
+        <!-- Editable Special Anniversary Date / Caption at Bottom -->
+        <div class="mt-2 flex flex-col items-center gap-2 z-30">
+            <div contenteditable="true" title="Click to edit date" class="letter-font text-2xl sm:text-3xl font-bold text-[#7a4b47] border-b-2 border-dashed border-pink-300 px-4 py-0.5 focus:outline-none focus:border-rose-500">
+                14.12 • 4 Years Together 💕
+            </div>
+            <p class="text-xs text-stone-500">
+                (Tip: Click any heart above to add your own couple photos, or click the date to edit!)
+            </p>
+            <button onclick="goToScreen(1)" class="mt-2 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-rose-300 transition shadow-sm">
+                🔄 Replay From Start
+            </button>
+        </div>
+    </section>
+
+    <!-- Toast Notification (Replaces alert() cleanly) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-rose-600 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    </div>
+
+    <script>
+        /* =====================================================================
+           STATE & CONFIGURATION
+        ===================================================================== */
+        const CORRECT_PASSCODE = "1412";
+        let enteredPasscode = "";
+        let currentPhotoSlot = 0;
+        let typewriterTimer = null;
+
+        // Typewriter messages for screens
+        const screenTexts = {
+            3: { id: "typewriter-3", text: "I made something special for u, do u wanna see it?" },
+            4: { id: "typewriter-4", text: "Why did u click no!?" },
+            5: { id: "typewriter-5", text: "I LOVE YOU" },
+            7: { id: "typewriter-7", text: "I MISS YOU" },
+            8: { id: "typewriter-8", text: "Will you be mine?" }
+        };
+
+        /* =====================================================================
+           PASSCODE KEYPAD LOGIC (SCREEN 1)
+        ===================================================================== */
+        function pressDigit(digit) {
+            playClickSound();
+            if (enteredPasscode.length < 4) {
+                enteredPasscode += digit;
+                updatePasscodeUI();
+            }
+            if (enteredPasscode.length === 4) {
+                if (enteredPasscode === CORRECT_PASSCODE) {
+                    // Show UNLOCK button just like the video and auto-unlock smoothly
+                    document.getElementById("unlockBtn").classList.remove("hidden");
+                    setTimeout(() => {
+                        if (enteredPasscode === CORRECT_PASSCODE) {
+                            goToScreen(3);
+                        }
+                    }, 750);
+                } else {
+                    setTimeout(() => {
+                        goToScreen(2);
+                    }, 350);
+                }
+            }
+        }
+
+        function clearPasscode() {
+            playClickSound();
+            enteredPasscode = enteredPasscode.slice(0, -1);
+            document.getElementById("unlockBtn").classList.add("hidden");
+            updatePasscodeUI();
+        }
+
+        function updatePasscodeUI() {
+            for (let i = 0; i < 4; i++) {
+                const box = document.getElementById(`box-${i}`);
+                if (i < enteredPasscode.length) {
+                    box.textContent = "*";
+                    box.classList.add("scale-105");
+                } else {
+                    box.textContent = "";
+                    box.classList.remove("scale-105");
+                }
+            }
+        }
+
+        function checkPasscode() {
+            playClickSound();
+            if (enteredPasscode === CORRECT_PASSCODE) {
+                goToScreen(3);
+            } else {
+                goToScreen(2);
+            }
+        }
+
+        function resetAndBack() {
+            enteredPasscode = "";
+            document.getElementById("unlockBtn").classList.add("hidden");
+            updatePasscodeUI();
+            goToScreen(1);
+        }
+
+        /* =====================================================================
+           NAVIGATION & TYPEWRITER EFFECT
+        ===================================================================== */
+        function goToScreen(screenNum) {
+            playClickSound();
+            // Hide all screens
+            document.querySelectorAll(".screen").forEach(sec => {
+                sec.classList.remove("active");
+            });
+
+            // Show target screen
+            const target = document.getElementById(`screen-${screenNum}`);
+            if (target) {
+                target.classList.add("active");
+            }
+
+            // Show/hide top lock button
+            const restartBtn = document.getElementById("restartTopBtn");
+            if (screenNum === 1) {
+                enteredPasscode = "";
+                document.getElementById("unlockBtn").classList.add("hidden");
+                updatePasscodeUI();
+                restartBtn.classList.add("hidden");
+            } else {
+                restartBtn.classList.remove("hidden");
+            }
+
+            // Trigger Typewriter animation if defined for this screen
+            if (screenTexts[screenNum]) {
+                runTypewriter(screenTexts[screenNum].id, screenTexts[screenNum].text);
+            }
+        }
+
+        function runTypewriter(elementId, fullText) {
+            if (typewriterTimer) clearInterval(typewriterTimer);
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.textContent = "";
+            let idx = 0;
+            typewriterTimer = setInterval(() => {
+                if (idx < fullText.length) {
+                    el.textContent += fullText.charAt(idx);
+                    idx++;
+                } else {
+                    clearInterval(typewriterTimer);
+                }
+            }, 45);
+        }
+
+        /* =====================================================================
+           LETTER EDIT TOGGLE (SCREEN 6)
+        ===================================================================== */
+        function toggleEditLetter() {
+            const letterEl = document.getElementById("letterContent");
+            const btn = document.getElementById("editLetterBtn");
+            const isEditable = letterEl.getAttribute("contenteditable") === "true";
+
+            if (!isEditable) {
+                letterEl.setAttribute("contenteditable", "true");
+                letterEl.focus();
+                btn.textContent = "✅ Save";
+                showToast("You can now edit the letter text!");
+            } else {
+                letterEl.setAttribute("contenteditable", "false");
+                btn.textContent = "✏️ Edit";
+                showToast("Letter saved! 💕");
+            }
+        }
+
+        /* =====================================================================
+           HEART PHOTO COLLAGE UPLOADER (SCREEN 8)
+        ===================================================================== */
+        function triggerPhotoUpload(slotIndex) {
+            currentPhotoSlot = slotIndex;
+            document.getElementById("photoInput").click();
+        }
+
+        function handlePhotoSelected(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(`photo-${currentPhotoSlot}`);
+                const placeholderEl = document.getElementById(`placeholder-${currentPhotoSlot}`);
+                imgEl.src = e.target.result;
+                imgEl.classList.remove("hidden");
+                placeholderEl.classList.add("hidden");
+                showToast("Photo added to heart frame! 💖");
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        /* =====================================================================
+           TOAST HELPER
+        ===================================================================== */
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+            }, 2500);
+        }
+
+        /* =====================================================================
+           SOFT WEB AUDIO SOUND EFFECTS & ROMANTIC MUSIC BOX
+        ===================================================================== */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicInterval = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+        }
+
+        function playClickSound() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.07);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        function toggleMusic() {
+            initAudio();
+            const icon = document.getElementById("musicIcon");
+            const text = document.getElementById("musicText");
+
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                icon.textContent = "🎶";
+                text.textContent = "Music: On";
+                startMusicBoxLoop();
+                showToast("Romantic melody playing 🎶");
+            } else {
+                isMusicPlaying = false;
+                icon.textContent = "🎵";
+                text.textContent = "Music: Off";
+                if (musicInterval) clearInterval(musicInterval);
+            }
+        }
+
+        function startMusicBoxLoop() {
+            // Gentle romantic music-box arpeggio notes (C major / A minor warm progression)
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 440.00, 523.25, 659.25, 880.00, 659.25, 523.25];
+            let step = 0;
+
+            const playNote = () => {
+                if (!isMusicPlaying) return;
+                const freq = notes[step % notes.length];
+                step++;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.9);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.95);
+            };
+
+            playNote();
+            musicInterval = setInterval(playNote, 550);
+        }
+
+        // Keyboard support for desktop passcode typing
+        document.addEventListener("keydown", (e) => {
+            const screen1Active = document.getElementById("screen-1").classList.contains("active");
+            if (!screen1Active) return;
+
+            if (e.key >= "0" && e.key <= "9") {
+                pressDigit(e.key);
+            } else if (e.key === "Backspace") {
+                clearPasscode();
+            } else if (e.key === "Enter") {
+                checkPasscode();
+            }
+        });
+    </script>
+</body>
+</html>
+```
